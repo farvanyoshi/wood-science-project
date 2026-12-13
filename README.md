@@ -10,6 +10,16 @@ sulfite bath (after Song et al., 2018), neutralized in citric acid, and then **h
 home-built heated steel press. The densified wood was cut into segments and tested for density, three-point
 flexural strength (read from video of the press gauge with a small OpenCV tool) and Charpy impact energy.
 
+## Experimental setup
+
+![Blue hydraulic press with a pressure gauge and a heated steel fixture on the press bed](assets/images/method/pressing.jpeg)
+
+*The press and heated fixture used to densify the treated pine.*
+
+![Wood segment resting on two steel supports beneath the center loading edge of the press](assets/images/method/flexural.jpeg)
+
+*The three-point bending setup used to measure flexural strength.*
+
 ## Key results
 
 | | 3 MPa | 4 MPa | 5 MPa | 6 MPa | 7 MPa |
@@ -18,11 +28,24 @@ flexural strength (read from video of the press gauge with a small OpenCV tool) 
 | Modulus of rupture (MPa)\* | 60 | 137 | 163 | 183 | **192** |
 | Strength-to-weight (kN·m/kg)\* | 213 | 264 | 275 | 228 | **352** |
 
-\* Means over five segments, with the 4 MPa outlier excluded. All values are generated in `data/processed/summary.csv`.
+\* Means from five segments cut from one block per pressure. The 4 MPa strength means use four segments after
+excluding one outlier. See the [summary data](data/processed/summary.csv).
 
-- The modulus of rupture rose steadily with pressing pressure, to about **2.8×** that of untreated pine (≈ 68 MPa).
+- After excluding the 4 MPa outlier, mean modulus of rupture rose from **60 MPa** at 3 MPa to **192 MPa** at 7 MPa.
+  The 7 MPa mean is about **2.8×** the untreated-pine value of 68 MPa reported from a separate test.
 - The best specific strength (**352 kN·m/kg** at 7 MPa) is about three times that of 6061 aluminium (≈ 115 kN·m/kg).
-- 5–6 h of delignification left the Charpy impact energy roughly unchanged (≈ 4–6 J). 8 h of delignification cut it to about 0.24 J.
+
+![Flexural strength plot. Mean modulus of rupture increases from 60 MPa at 3 MPa pressing pressure to 192 MPa at 7 MPa. Individual measurements vary, and one high point at 4 MPa is marked as excluded.](assets/figures/flexural-strength.png)
+
+*Individual bending measurements and the means reported above. The excluded point is shown for context.
+[Segment data](data/processed/segments.csv).*
+
+Mean Charpy impact energy was **5.90 J** after 5 h of delignification, **4.00 J** after 6 h, and **0.24 J** after 8 h.
+Each duration had four specimens cut from one block.
+
+![Charpy impact energy plot. The 5-hour and 6-hour specimens have overlapping results, while all four 8-hour specimens absorb less than 0.6 J.](assets/figures/charpy-impact.png)
+
+*Individual Charpy measurements and the mean for each treatment time. [Impact data](data/processed/impact.csv).*
 
 ## Repository layout
 
